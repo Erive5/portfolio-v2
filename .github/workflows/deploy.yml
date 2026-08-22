@@ -1,0 +1,44 @@
+name: Desplegar en GitHub Pages
+
+on:
+  # Cada push a main publica el sitio.
+  push:
+    branches: [main]
+  # Y se puede lanzar a mano desde la pestaña Actions.
+  workflow_dispatch:
+
+# Permisos que necesita la action oficial de Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si haces dos push seguidos, deja terminar el primero y encola el último.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compilar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repo
+        uses: actions/checkout@v4
+
+      - name: Compilar con Astro
+        uses: withastro/action@v3
+        # Esta action ya hace: setup de Node, install, build, y sube
+        # dist/ como artefacto de Pages. No hace falta configurar más.
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
