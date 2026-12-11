@@ -1,0 +1,83 @@
+---
+import { projects } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+
+const featuredProjects = projects.filter(
+    (project) => project.featured && project.status !== "planned",
+);
+---
+
+<section
+    class="projects container section"
+    id="proyectos"
+    aria-labelledby="projects-title"
+>
+    <header class="section-header">
+        <p class="section-eyebrow">Desarrollo de software</p>
+
+        <h2 id="projects-title">
+            Proyectos<span>.</span>
+        </h2>
+
+        <p class="section-description">
+            Algunos de los proyectos que he desarrollado.
+        </p>
+    </header>
+
+    <div class="projects-grid">
+        {featuredProjects.map((project) => (
+            <ProjectCard project={project} />
+        ))}
+    </div>
+</section>
+
+<style>
+    /* ========================================
+       01. Section header
+       ======================================== */
+
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-xl);
+    }
+
+    .section-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .section-header h2 span {
+        color: var(--color-secondary);
+    }
+
+    .section-description {
+        color: var(--color-text-muted);
+        max-width: 65ch;
+    }
+
+    /* ========================================
+       02. Projects grid
+       ======================================== */
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+        gap: var(--space-md);
+    }
+
+    /* ========================================
+       03. Responsive layout
+       ======================================== */
+
+    @media (min-width: 1024px) {
+        .projects-grid {
+            gap: var(--space-lg);
+        }
+    }
+</style>

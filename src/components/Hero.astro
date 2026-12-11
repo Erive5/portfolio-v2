@@ -1,0 +1,425 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const technologies = [
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "GCP",
+  "Docker",
+  "LangGraph",
+];
+---
+
+<section class="hero container section" id="inicio">
+  <!-- Hero content -->
+
+  <div class="hero-content">
+    <p class="eyebrow">Backend & Applied AI Developer</p>
+
+    <h1>
+      Hola, soy Erika<span>.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Desarrollo, integración y automatización de sistemas.
+    </p>
+
+    <p class="hero-description">
+      Soy analista programadora y trabajo principalmente con Python. Tengo
+      experiencia desarrollando APIs, automatizando procesos, integrando
+      sistemas y trabajando con datos e inteligencia artificial en entornos
+      cloud.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button-primary" href={`${base}/#proyectos`}>
+        Ver proyectos
+      </a>
+
+      <a class="button-secondary" href={`${base}/blog/`}>
+        Mi rincón nerd
+      </a>
+    </div>
+
+    <ul class="tech-stack" aria-label="Tecnologías">
+      {technologies.map((technology) => (
+        <li>{technology}</li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Hero visual -->
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="visual-scene">
+      <!-- Decorative shapes -->
+
+      <div class="shape shape-purple"></div>
+      <div class="shape shape-pink"></div>
+      <div class="shape shape-green"></div>
+      <div class="shape shape-orange"></div>
+
+      <div class="sparkle sparkle-top">+</div>
+      <div class="sparkle sparkle-bottom">+</div>
+
+      <!-- Code window -->
+
+      <div class="code-window">
+        <div class="window-header">
+          <div class="window-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <span class="window-filename">curiosity.py</span>
+        </div>
+
+        <div class="window-content">
+          <p class="code-loop">
+            <span class="code-keyword">while</span> curious:
+          </p>
+
+          <p class="code-indent code-green">learn()</p>
+          <p class="code-indent code-pink">build()</p>
+          <p class="code-indent code-purple">iterate()</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ========================================
+       01. Layout
+       ======================================== */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  /* ========================================
+       02. Typography
+       ======================================== */
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .hero h1 {
+    font-size: var(--font-size-hero);
+    font-weight: 700;
+    overflow-wrap: break-word;
+  }
+
+  .hero h1 span {
+    color: var(--color-secondary);
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-primary);
+  }
+
+  .hero-description {
+    max-width: 55ch;
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    color: var(--color-text-muted);
+  }
+
+  /* ========================================
+       03. Call to action
+       ======================================== */
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+    width: 100%;
+  }
+
+  .button-primary,
+  .button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: center;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .button-primary {
+    background: var(--color-primary);
+    color: var(--color-surface);
+  }
+
+  .button-primary:hover {
+    background: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .button-secondary {
+    color: var(--color-primary);
+    background: transparent;
+  }
+
+  .button-secondary:hover {
+    background: var(--color-purple-soft);
+  }
+
+  /* ========================================
+       04. Technology tags
+       ======================================== */
+
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-sm) 0 0;
+  }
+
+  .tech-stack li {
+    padding: 0.35rem 0.75rem;
+    background: var(--color-purple-soft);
+    color: var(--color-primary);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  /* ========================================
+       05. Visual composition
+       ======================================== */
+
+  .hero-visual {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+  }
+
+  .visual-scene {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Decorative shapes */
+
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .shape-purple {
+    width: 72%;
+    aspect-ratio: 1;
+    background: var(--color-purple-soft);
+    top: 2%;
+    left: 14%;
+  }
+
+  .shape-pink {
+    width: 22%;
+    aspect-ratio: 1;
+    background: var(--color-pink-soft);
+    top: 4%;
+    right: 8%;
+  }
+
+  .shape-green {
+    width: 20%;
+    aspect-ratio: 1;
+    background: var(--color-green-soft);
+    bottom: 4%;
+    left: 8%;
+  }
+
+  .shape-orange {
+    width: 5%;
+    aspect-ratio: 1;
+    background: var(--color-orange);
+    bottom: 22%;
+    right: 6%;
+  }
+
+  /* Decorative sparkles */
+
+  .sparkle {
+    position: absolute;
+    color: var(--color-purple);
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 400;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .sparkle-top {
+    top: 10%;
+    left: 10%;
+  }
+
+  .sparkle-bottom {
+    bottom: 5%;
+    right: 8%;
+  }
+
+  /* Code window */
+
+  .code-window {
+    width: 82%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 12px 30px rgba(48, 42, 53, 0.08);
+    transform: rotate(-5deg);
+    overflow: hidden;
+  }
+
+  /* Window header */
+
+  .window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .window-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .window-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .window-dots span:nth-child(1) {
+    background: var(--color-pink);
+  }
+
+  .window-dots span:nth-child(2) {
+    background: var(--color-orange);
+  }
+
+  .window-dots span:nth-child(3) {
+    background: var(--color-green);
+  }
+
+  .window-filename {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Code content */
+
+  .window-content {
+    padding: clamp(1rem, 4vw, 2rem);
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+    line-height: 2;
+  }
+
+  .code-keyword {
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  .code-indent {
+    padding-left: 1.5em;
+  }
+
+  .code-green {
+    color: #547551;
+  }
+
+  .code-pink {
+    color: var(--color-secondary);
+  }
+
+  .code-purple {
+    color: var(--color-primary);
+  }
+  /* ========================================
+       06. Responsive layout
+       ======================================== */
+
+  @media (max-width: 479px) {
+    .hero {
+      padding-block: var(--space-lg);
+      gap: var(--space-lg);
+    }
+
+    .hero-content {
+      gap: var(--space-sm);
+    }
+
+    .hero-actions a {
+      width: 100%;
+    }
+
+    .tech-stack {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      min-height: 70vh;
+    }
+  }
+
+  /* ========================================
+       07. Accessibility
+       ======================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .button-primary,
+    .button-secondary {
+      transition: none;
+    }
+  }
+</style>

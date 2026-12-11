@@ -1,0 +1,214 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const links = [
+  { label: "Inicio", href: `${base}/` },
+  { label: "Proyectos", href: `${base}/#proyectos` },
+  { label: "Mi rincón nerd", href: `${base}/blog/` },
+  { label: "Contacto", href: `${base}/#contacto` },
+];
+---
+
+<header class="site-header">
+  <nav class="navbar container" aria-label="Navegación principal">
+    <a class="brand" href={`${base}/`} aria-label="Erive - Inicio">
+      erive<span>.</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[{ "contact-link": link.label === "Contacto" }]}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 80px;
+    gap: var(--space-sm);
+    padding-block: var(--space-sm);
+  }
+
+  /* Brand */
+
+  .brand {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--color-text);
+  }
+
+  .brand span {
+    color: var(--color-secondary);
+  }
+
+  /* Mobile menu button */
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+  }
+
+  /* Navigation links */
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-xs);
+    width: 100%;
+    list-style: none;
+    margin: 0;
+    padding: var(--space-sm) 0;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .nav-links a:hover {
+    background: var(--color-purple-soft);
+    color: var(--color-primary);
+  }
+
+  .nav-links .contact-link {
+    background: var(--color-purple-soft);
+    color: var(--color-primary);
+  }
+
+  /* Desktop navigation */
+
+  @media (min-width: 768px) {
+    .navbar {
+      flex-wrap: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-md);
+      width: auto;
+      padding: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-links a {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navLinks = document.querySelector<HTMLUListElement>(".nav-links");
+
+  function setMenuState(isOpen: boolean) {
+    navLinks?.classList.toggle("is-open", isOpen);
+
+    menuToggle?.setAttribute("aria-expanded", String(isOpen));
+    menuToggle?.setAttribute(
+      "aria-label",
+      isOpen ? "Cerrar menú" : "Abrir menú",
+    );
+  }
+
+  // Toggle mobile menu
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+    setMenuState(!isOpen);
+  });
+
+  // Close menu when selecting a link
+  navLinks?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setMenuState(false);
+    });
+  });
+
+  // Close menu with Escape
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      menuToggle?.getAttribute("aria-expanded") === "true"
+    ) {
+      setMenuState(false);
+      menuToggle.focus();
+    }
+  });
+
+  // Reset menu when switching to desktop
+  const desktopMedia = window.matchMedia("(min-width: 768px)");
+
+  desktopMedia.addEventListener("change", (event) => {
+    if (event.matches) {
+      setMenuState(false);
+    }
+  });
+</script>

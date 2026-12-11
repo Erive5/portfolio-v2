@@ -1,56 +1,12 @@
 ---
-// Incremento 00 — Una página en blanco, publicada.
-//
-// Deliberadamente sin diseño. El objetivo de este incremento NO es
-// que se vea bien: es comprobar que la cadena
-//   push → GitHub Actions → build de Astro → GitHub Pages
-// funciona y que el base path resuelve bien.
-//
-// El diseño empieza en el incremento 01.
-
-import '../styles/base.css';
-
-// BASE_URL vale '/portfolio-v2/' — viene de `base` en astro.config.mjs.
-// Úsalo SIEMPRE para rutas a archivos de public/. Escribir "/favicon.svg"
-// a mano funciona en local y da 404 en producción.
-const base = import.meta.env.BASE_URL;
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Experience from "../components/Experience.astro";
+import Projects from "../components/Projects.astro";
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <title>Erika Mejías — Portfolio v2</title>
-  </head>
-  <body>
-    <main>
-      <h1>Erika Mejías</h1>
-      <p>Portfolio v2 — en construcción.</p>
-
-      <hr />
-
-      <h2>Comprobaciones del incremento 00</h2>
-      <p>
-        Esta lista existe solo para validar el despliegue. Se borra en el
-        incremento 01.
-      </p>
-      <ul>
-        <li>Esta página carga en <code>erive5.github.io/portfolio-v2/</code></li>
-        <li>El texto se ve con tipografía de sistema, no con la serif por defecto
-          del navegador → el pipeline de CSS funciona</li>
-        <li><strong>Se ve un favicon rosa en la pestaña</strong> → las rutas a
-          <code>public/</code> resuelven con el base path. Esta es la
-          comprobación clave del incremento.</li>
-        <li>La consola del navegador no muestra ningún 404</li>
-        <li>Un push a <code>main</code> actualiza esta página sin hacer nada más</li>
-      </ul>
-
-      <p class="meta">
-        Base path detectado: <code>{base}</code><br />
-        Compilado el {new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC
-      </p>
-    </main>
-  </body>
-</html>
+<BaseLayout title="Erika Mejías | Backend & Applied AI Developer">
+  <Hero />
+  <Experience />
+  <Projects />
+</BaseLayout>

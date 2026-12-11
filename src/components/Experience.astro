@@ -1,0 +1,241 @@
+---
+import { experiences } from "../data/experience";
+
+function formatDate(value: string): string {
+    const [year, month] = value.split("-").map(Number);
+
+    const date = new Date(Date.UTC(year, month - 1, 1));
+
+    return new Intl.DateTimeFormat("es-CL", {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+    }).format(date);
+}
+---
+
+<section
+    class="experience container section"
+    id="experiencia"
+    aria-labelledby="experience-title"
+>
+    <header class="section-header">
+        <p class="section-eyebrow">Trayectoria profesional</p>
+        <h2 id="experience-title">
+            Experiencia<span>.</span>
+        </h2>
+    </header>
+
+    <ol class="timeline">
+        {experiences.map((experience) => (
+            <li class="timeline-item">
+                <article class="experience-card">
+                    <p class="experience-date">
+                        <time datetime={experience.startDate}>
+                            {formatDate(experience.startDate)}
+                        </time>
+                        —
+                        {experience.endDate ? (
+                            <time datetime={experience.endDate}>
+                                {formatDate(experience.endDate)}
+                            </time>
+                        ) : (
+                            "Actualidad"
+                        )}
+                    </p>
+
+                    <h3>{experience.role}</h3>
+
+                    <p class="experience-company">
+                        {experience.company}
+                        {experience.team && ` · ${experience.team}`}
+                    </p>
+
+                    <p class="experience-description">
+                        {experience.description}
+                    </p>
+
+                    <ul class="responsibilities">
+                        {experience.responsibilities.map((responsibility) => (
+                            <li>{responsibility}</li>
+                        ))}
+                    </ul>
+
+                    {experience.technologies.length > 0 && (
+                        <ul
+                            class="experience-technologies"
+                            aria-label="Tecnologías utilizadas"
+                        >
+                            {experience.technologies.map((technology) => (
+                                <li>{technology}</li>
+                            ))}
+                        </ul>
+                    )}
+                </article>
+            </li>
+        ))}
+    </ol>
+</section>
+
+<style>
+    /* ========================================
+       01. Section header
+       ======================================== */
+
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-xl);
+    }
+
+    .section-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .section-header h2 span {
+        color: var(--color-secondary);
+    }
+
+    /* ========================================
+       02. Timeline
+       ======================================== */
+
+    .timeline {
+        position: relative;
+        display: grid;
+        gap: var(--space-lg);
+        list-style: none;
+        margin: 0;
+        padding: 0 0 0 1.5rem;
+    }
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 4px;
+        width: 2px;
+        background: var(--color-border);
+    }
+
+    .timeline-item {
+        position: relative;
+        min-width: 0;
+    }
+
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        top: 1.75rem;
+        left: -1.5rem;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--color-purple);
+        box-shadow: 0 0 0 4px var(--color-bg);
+    }
+
+    /* ========================================
+       03. Experience card
+       ======================================== */
+
+    .experience-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        overflow-wrap: anywhere;
+    }
+
+    .experience-date {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: var(--color-secondary);
+    }
+
+    .experience-card h3 {
+        font-size: clamp(1.4rem, 3vw, 1.85rem);
+    }
+
+    .experience-company {
+        color: var(--color-primary);
+        font-weight: 600;
+    }
+
+    .experience-description {
+        color: var(--color-text-muted);
+        max-width: 75ch;
+    }
+
+    /* ========================================
+       04. Responsibilities
+       ======================================== */
+
+    .responsibilities {
+        display: grid;
+        gap: var(--space-xs);
+        margin: 0;
+        padding-left: 1.25rem;
+        color: var(--color-text);
+        font-size: 0.95rem;
+    }
+
+    .responsibilities li::marker {
+        color: var(--color-purple);
+    }
+
+    /* ========================================
+       05. Technology tags
+       ======================================== */
+
+    .experience-technologies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        list-style: none;
+        padding: 0;
+        margin: var(--space-xs) 0 0;
+    }
+
+    .experience-technologies li {
+        padding: 0.35rem 0.75rem;
+        background: var(--color-purple-soft);
+        color: var(--color-primary);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+    }
+
+    /* ========================================
+       06. Responsive layout
+       ======================================== */
+
+    @media (min-width: 768px) {
+        .timeline {
+            padding-left: 2.5rem;
+            gap: var(--space-xl);
+        }
+
+        .timeline-item::before {
+            left: -2.5rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .responsibilities {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: var(--space-xl);
+        }
+    }
+</style>

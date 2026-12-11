@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   01. Design tokens
+   ======================================== */
+
+:root {
+  /* Base colors */
+  --color-bg: #ffecff;
+  --color-surface: #FFFFFF;
+  --color-text: #302A35;
+  --color-text-muted: #624370;
+  --color-border: #B49ACD;
+
+  /* Brand colors */
+  --color-pink: #D9A3B0;
+  --color-orange: #DFA27A;
+  --color-purple: #A88FC8;
+  --color-green: #98e994;
+
+  /* Soft backgrounds */
+  --color-pink-soft: #F0DEE4;
+  --color-orange-soft: #F3E3D8;
+  --color-purple-soft: #bbe0f4;
+  --color-green-soft: #dbf3bb;
+
+  /* Accessible accents */
+  --color-primary: #6B547E;
+  --color-secondary: #936575;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+  --space-3xl: 7rem;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Layout */
+  --container-width: 1280px;
+  --article-width: 720px;
+  
+  /* Responsive layout */
+  --page-gutter: clamp(1.25rem, 5vw, 3rem);
+  --section-spacing: clamp(3.5rem, 8vw, 7rem);
+  
+  /* Fluid typography */
+  --font-size-hero: clamp(2.5rem, 6vw, 4.5rem);
+  --font-size-h2: clamp(1.75rem, 4vw, 2.75rem);
+  --font-size-h3: clamp(1.25rem, 2vw, 1.5rem);
+  
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+}
+
+/* ========================================
+   02. Global styles
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-size-hero);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--color-pink-soft);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ========================================
+   03. Responsive layout utilities
+   ======================================== */
+
+.container {
+  width: calc(100% - var(--page-gutter) * 2);
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.article-container {
+  width: calc(100% - var(--page-gutter) * 2);
+  max-width: var(--article-width);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-spacing);
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
