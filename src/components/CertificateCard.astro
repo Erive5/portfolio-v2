@@ -1,0 +1,246 @@
+---
+import { Image } from "astro:assets";
+import type { Certification } from "../data/certifications";
+
+interface Props {
+    certification: Certification;
+}
+
+const { certification } = Astro.props;
+---
+
+<article class="certificate-card" data-category={certification.category}>
+    <!-- Certificate image -->
+
+    <button
+        class="certificate-preview"
+        type="button"
+        data-image={certification.image.src}
+        data-title={certification.title}
+        aria-label={`Ampliar certificado: ${certification.title}`}
+    >
+        <Image
+            src={certification.image}
+            alt={`Certificado de ${certification.title}`}
+            width={640}
+            format="webp"
+            loading="lazy"
+            quality={85}
+        />
+
+        <span class="preview-icon" aria-hidden="true">
+            <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+            >
+                <circle cx="10" cy="10" r="6" />
+                <path d="m14.5 14.5 5 5M7 10h6M10 7v6" />
+            </svg>
+        </span>
+    </button>
+
+    <!-- Certificate information -->
+
+    <div class="certificate-content">
+        <p class="certificate-issuer">{certification.issuer}</p>
+
+        <h3>{certification.title}</h3>
+
+        <span class="certificate-category">{certification.category}</span>
+
+        {certification.issueDate && (
+            <time class="certificate-date" datetime={certification.issueDate}>
+                {certification.issueDate.slice(0, 4)}
+            </time>
+        )}
+
+        <ul class="certificate-skills" aria-label="Competencias">
+            {certification.skills.map((skill) => (
+                <li>{skill}</li>
+            ))}
+        </ul>
+
+        {certification.credentialUrl && (
+            <a
+                class="credential-link"
+                href={certification.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Ver credencial ↗
+            </a>
+        )}
+    </div>
+</article>
+
+<style>
+    /* ========================================
+       01. Card layout
+       ======================================== */
+
+    .certificate-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-width: 0;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+
+    .certificate-card[hidden] {
+        display: none;
+    }
+
+    /* ========================================
+       02. Certificate preview
+       ======================================== */
+
+    .certificate-preview {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        padding: var(--space-sm);
+        background: var(--color-bg);
+        border: none;
+        border-bottom: 1px solid var(--color-border);
+        cursor: zoom-in;
+        overflow: hidden;
+    }
+
+    .certificate-preview img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+        transition: transform 0.3s;
+    }
+
+    .preview-icon {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        background: var(--color-surface);
+        color: var(--color-primary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+    }
+
+    .certificate-preview:focus-visible {
+        outline-offset: -4px;
+    }
+
+    /* ========================================
+       03. Certificate content
+       ======================================== */
+
+    .certificate-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        align-items: flex-start;
+        gap: var(--space-xs);
+        padding: clamp(1rem, 3vw, 1.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    .certificate-issuer {
+        color: var(--color-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .certificate-content h3 {
+        font-size: clamp(1.1rem, 2vw, 1.3rem);
+        line-height: 1.4;
+    }
+
+    .certificate-category {
+        color: var(--color-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+    }
+
+    .certificate-date {
+        color: var(--color-text-muted);
+        font-size: 0.8rem;
+    }
+
+    /* ========================================
+       04. Skills
+       ======================================== */
+
+    .certificate-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        list-style: none;
+        padding: 0;
+        margin: var(--space-xs) 0;
+    }
+
+    .certificate-skills li {
+        padding: 0.3rem 0.65rem;
+        background: var(--color-purple-soft);
+        color: var(--color-primary);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+    }
+
+    /* ========================================
+       05. Credential link
+       ======================================== */
+
+    .credential-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: auto;
+        color: var(--color-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .credential-link:hover {
+        text-decoration: underline;
+    }
+
+    /* ========================================
+       06. Interactions and accessibility
+       ======================================== */
+
+    @media (hover: hover) {
+        .certificate-card:hover {
+            box-shadow: 0 8px 24px rgba(107, 84, 126, 0.12);
+        }
+
+        .certificate-preview:hover img {
+            transform: scale(1.03);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .certificate-card,
+        .certificate-preview img {
+            transition: none;
+        }
+
+        .certificate-preview:hover img {
+            transform: none;
+        }
+    }
+</style>

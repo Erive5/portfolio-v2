@@ -1,0 +1,131 @@
+---
+import { services } from "../data/services";
+import ServiceCard from "./ServiceCard.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<section
+    class="services container section"
+    id="servicios"
+    aria-labelledby="services-title"
+>
+    <header class="section-header">
+        <p class="section-eyebrow">Servicios freelance</p>
+
+        <h2 id="services-title">
+            ¿En qué puedo ayudarte<span>?</span>
+        </h2>
+    </header>
+
+    <div class="services-grid">
+        {services.map((service) => (
+            <ServiceCard service={service} />
+        ))}
+    </div>
+
+    <div class="services-contact">
+        <p>
+            ¿Tienes algún proyecto en mente o un proceso que te gustaría
+            automatizar?
+        </p>
+
+        <a class="contact-button" href={`${base}/#contacto`}>
+            Cuéntame qué necesitas →
+        </a>
+    </div>
+</section>
+
+<style>
+    /* ========================================
+       01. Section header
+       ======================================== */
+
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-xl);
+    }
+
+    .section-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .section-header h2 span {
+        color: var(--color-secondary);
+    }
+
+    /* ========================================
+       02. Services grid
+       ======================================== */
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+    }
+
+    /* ========================================
+       03. Contact
+       ======================================== */
+
+    .services-contact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-md);
+        margin-top: var(--space-xl);
+        text-align: center;
+    }
+
+    .services-contact p {
+        color: var(--color-text-muted);
+        max-width: 55ch;
+    }
+
+    .contact-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.75rem 1.5rem;
+        background: var(--color-primary);
+        color: var(--color-surface);
+        border-radius: var(--radius-md);
+        font-weight: 500;
+        text-align: center;
+        transition: background-color 0.2s;
+    }
+
+    .contact-button:hover {
+        background: var(--color-text);
+    }
+
+    /* ========================================
+       04. Responsive layout
+       ======================================== */
+
+    @media (min-width: 640px) {
+        .services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .services-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .contact-button {
+            transition: none;
+        }
+    }
+</style>

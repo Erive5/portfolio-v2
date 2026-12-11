@@ -1,0 +1,402 @@
+---
+import CertificateCard from "./CertificateCard.astro";
+import { certifications } from "../data/certifications";
+
+const categories = [
+    "Todos",
+    ...new Set(certifications.map((item) => item.category)),
+];
+
+const sortedCertifications = [...certifications].sort(
+    (a, b) => Number(b.featured) - Number(a.featured),
+);
+---
+
+<section
+    class="certifications container section"
+    id="estudios-complementarios"
+    aria-labelledby="certifications-title"
+>
+    <header class="section-header">
+        <p class="section-eyebrow">Aprendizaje continuo</p>
+
+        <h2 id="certifications-title">
+            Estudios complementarios<span>.</span>
+        </h2>
+
+        <p class="section-description">
+            Cursos, certificaciones y acreditaciones que complementan mi
+            formación profesional.
+        </p>
+    </header>
+
+    <!-- Category filters -->
+
+    <div
+        class="certification-filters"
+        role="group"
+        aria-label="Filtrar estudios complementarios"
+    >
+        {categories.map((category) => (
+            <button
+                class:list={[
+                    "filter-button",
+                    { "is-active": category === "Todos" },
+                ]}
+                type="button"
+                data-filter={category}
+                aria-pressed={category === "Todos" ? "true" : "false"}
+            >
+                {category}
+            </button>
+        ))}
+    </div>
+
+    <!-- Results counter -->
+
+    <p class="certification-count" aria-live="polite">
+        {certifications.length} credenciales
+    </p>
+
+    <!-- Certificate gallery -->
+
+    <div class="certifications-grid">
+        {sortedCertifications.map((certification) => (
+            <CertificateCard certification={certification} />
+        ))}
+    </div>
+
+    <dialog
+        class="certificate-dialog"
+        id="certificate-dialog"
+        aria-labelledby="dialog-title"
+    >
+        <div class="dialog-header">
+            <h3 id="dialog-title">Vista del certificado</h3>
+
+            <button
+                class="dialog-close"
+                type="button"
+                aria-label="Cerrar vista del certificado"
+                autofocus
+            >
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                >
+                    <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="dialog-content">
+            <img id="dialog-image" alt="" decoding="async" />
+        </div>
+    </dialog>
+</section>
+
+<style>
+    /* ========================================
+               01. Section header
+               ======================================== */
+
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-lg);
+    }
+
+    .section-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .section-header h2 span {
+        color: var(--color-secondary);
+    }
+
+    .section-description {
+        max-width: 640px;
+        color: var(--color-text-muted);
+        line-height: 1.7;
+    }
+
+    /* ========================================
+               02. Category filters
+               ======================================== */
+
+    .certification-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-sm);
+    }
+
+    .filter-button {
+        min-height: 44px;
+        padding: 0.6rem 1rem;
+        background: var(--color-surface);
+        color: var(--color-primary);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+            background-color 0.2s,
+            color 0.2s,
+            border-color 0.2s;
+    }
+
+    .filter-button:hover {
+        background: var(--color-purple-soft);
+    }
+
+    .filter-button.is-active {
+        background: var(--color-primary);
+        color: var(--color-surface);
+        border-color: var(--color-primary);
+    }
+
+    /* ========================================
+               03. Results counter
+               ======================================== */
+
+    .certification-count {
+        margin-bottom: var(--space-md);
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+    }
+
+    /* ========================================
+               04. Certificate gallery
+               ======================================== */
+
+    .certifications-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+        align-items: stretch;
+    }
+
+    /* ========================================
+               05. Responsive layout
+               ======================================== */
+
+    @media (min-width: 640px) {
+        .certifications-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .certifications-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    /* ========================================
+               06. Accessibility
+               ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+        .filter-button {
+            transition: none;
+        }
+    }
+    /* ========================================
+           07. Certificate dialog
+           ======================================== */
+
+    .certificate-dialog {
+        position: fixed;
+        inset: 0;
+        width: min(1400px, calc(100% - 2rem));
+        max-height: 90vh;
+        max-height: 90dvh;
+        margin: auto;
+        padding: 0;
+        background: var(--color-surface);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        overflow: auto;
+    }
+
+    .certificate-dialog::backdrop {
+        background: rgba(48, 42, 53, 0.75);
+        backdrop-filter: blur(4px);
+    }
+
+    .dialog-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .dialog-header h3 {
+        font-size: clamp(1rem, 2vw, 1.3rem);
+    }
+
+    .dialog-close {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        background: var(--color-purple-soft);
+        color: var(--color-primary);
+        border: none;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+    }
+
+    .dialog-close:hover {
+        background: var(--color-green-soft);
+    }
+
+    .dialog-content {
+        display: grid;
+        place-items: center;
+        padding: var(--space-sm);
+        background: var(--color-bg);
+    }
+
+    .dialog-content img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        object-fit: contain;
+    }
+</style>
+
+<script>
+    const section = document.querySelector<HTMLElement>(
+        "#estudios-complementarios",
+    );
+
+    if (section) {
+        // ========================================
+        // 01. Category filters
+        // ========================================
+
+        const filterButtons =
+            section.querySelectorAll<HTMLButtonElement>(".filter-button");
+
+        const cards =
+            section.querySelectorAll<HTMLElement>(".certificate-card");
+
+        const counter = section.querySelector<HTMLElement>(
+            ".certification-count",
+        );
+
+        function filterCertificates(category: string): void {
+            let visibleCount = 0;
+
+            cards.forEach((card) => {
+                const isVisible =
+                    category === "Todos" || card.dataset.category === category;
+
+                card.hidden = !isVisible;
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+            });
+
+            filterButtons.forEach((button) => {
+                const isActive = button.dataset.filter === category;
+
+                button.classList.toggle("is-active", isActive);
+                button.setAttribute("aria-pressed", String(isActive));
+            });
+
+            if (counter) {
+                counter.textContent = `${visibleCount} ${visibleCount === 1 ? "credencial" : "credenciales"}`;
+            }
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const category = button.dataset.filter ?? "Todos";
+
+                filterCertificates(category);
+            });
+        });
+
+        // ========================================
+        // 02. Certificate preview dialog
+        // ========================================
+
+        const dialog = section.querySelector<HTMLDialogElement>(
+            "#certificate-dialog",
+        );
+
+        const dialogImage =
+            section.querySelector<HTMLImageElement>("#dialog-image");
+
+        const dialogTitle = section.querySelector<HTMLElement>("#dialog-title");
+
+        const closeButton =
+            section.querySelector<HTMLButtonElement>(".dialog-close");
+
+        const previewButtons = section.querySelectorAll<HTMLButtonElement>(
+            ".certificate-preview",
+        );
+
+        if (dialog && dialogImage && dialogTitle && closeButton) {
+            let activeTrigger: HTMLButtonElement | null = null;
+
+            previewButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const image = button.dataset.image;
+                    const title = button.dataset.title;
+
+                    if (!image || !title) return;
+
+                    activeTrigger = button;
+
+                    dialogImage.src = image;
+                    dialogImage.alt = `Certificado de ${title}`;
+                    dialogTitle.textContent = title;
+
+                    dialog.showModal();
+                });
+            });
+
+            closeButton.addEventListener("click", () => {
+                dialog.close();
+            });
+
+            dialog.addEventListener("click", (event) => {
+                if (event.target === dialog) {
+                    dialog.close();
+                }
+            });
+
+            dialog.addEventListener("close", () => {
+                dialogImage.removeAttribute("src");
+                dialogImage.alt = "";
+
+                activeTrigger?.focus();
+                activeTrigger = null;
+            });
+        }
+    }
+</script>

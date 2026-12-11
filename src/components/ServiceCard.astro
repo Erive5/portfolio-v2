@@ -1,0 +1,174 @@
+---
+import type { Service } from "../data/services";
+
+interface Props {
+    service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<article class="service-card">
+    <div class:list={["service-icon", service.accent]}>
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            {service.icon === "repeat" && (
+                <>
+                    <path d="m17 2 4 4-4 4" />
+                    <path d="M3 11V8a2 2 0 0 1 2-2h16" />
+                    <path d="m7 22-4-4 4-4" />
+                    <path d="M21 13v3a2 2 0 0 1-2 2H3" />
+                </>
+            )}
+
+            {service.icon === "spreadsheet" && (
+                <>
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+                </>
+            )}
+
+            {service.icon === "file-text" && (
+                <>
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h8" />
+                </>
+            )}
+
+            {service.icon === "network" && (
+                <>
+                    <rect x="9" y="2" width="6" height="6" rx="1" />
+                    <rect x="2" y="16" width="6" height="6" rx="1" />
+                    <rect x="16" y="16" width="6" height="6" rx="1" />
+                    <path d="M12 8v4M5 16v-4h14v4" />
+                </>
+            )}
+
+            {service.icon === "database" && (
+                <>
+                    <ellipse cx="12" cy="5" rx="9" ry="3" />
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                    <path d="M3 12a9 3 0 0 0 18 0" />
+                </>
+            )}
+
+            {service.icon === "brain-circuit" && (
+                <>
+                    <rect x="5" y="5" width="14" height="14" rx="3" />
+                    <rect x="9" y="9" width="6" height="6" rx="1" />
+                    <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
+                </>
+            )}
+        </svg>
+    </div>
+
+    <h3>{service.title}</h3>
+
+    <p class="service-description">{service.description}</p>
+</article>
+
+<style>
+    /* ========================================
+       01. Card layout
+       ======================================== */
+
+    .service-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+        height: 100%;
+        min-width: 0;
+        padding: clamp(1.25rem, 3vw, 2rem);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        transition:
+            transform 0.2s,
+            box-shadow 0.2s;
+    }
+
+    /* ========================================
+       02. Icon container
+       ======================================== */
+
+    .service-icon {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-md);
+        color: var(--color-primary);
+    }
+
+    .service-icon.blue {
+        background: var(--color-purple-soft);
+    }
+
+    .service-icon.green {
+        background: var(--color-green-soft);
+    }
+
+    .service-icon.pink {
+        background: var(--color-pink-soft);
+    }
+
+    .service-icon.orange {
+        background: var(--color-orange-soft);
+    }
+
+    .service-icon.purple {
+        background: #e6d5fa;
+    }
+
+    /* ========================================
+       03. Typography
+       ======================================== */
+
+    .service-card h3 {
+        font-size: clamp(1.2rem, 2vw, 1.4rem);
+        line-height: 1.4;
+        overflow-wrap: break-word;
+    }
+
+    .service-description {
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    /* ========================================
+       04. Interactions
+       ======================================== */
+
+    @media (hover: hover) {
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(107, 84, 126, 0.12);
+        }
+    }
+
+    /* ========================================
+       05. Accessibility
+       ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+        .service-card {
+            transition: none;
+        }
+
+        .service-card:hover {
+            transform: none;
+        }
+    }
+</style>
