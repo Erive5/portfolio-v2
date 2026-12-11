@@ -1,0 +1,271 @@
+---
+import { Image } from "astro:assets";
+import profileImage from "../assets/profile/about.jpeg";
+---
+
+<section
+    class="about container section"
+    id="sobre-mi"
+    aria-labelledby="about-title"
+>
+    <div class="about-layout">
+        <!-- Profile image -->
+
+        <div class="about-photo">
+            <Image
+                src={profileImage}
+                alt="Erika junto al lago"
+                width={512}
+                format="webp"
+                quality={85}
+                loading="lazy"
+                class="profile-image"
+            />
+        </div>
+
+        <!-- About details -->
+
+        <div class="about-details">
+            <header class="about-header">
+                <h2 id="about-title" class="typewriter" aria-label="Sobre mí">
+                    <span class="typewriter-text" aria-hidden="true">
+                        <span class="tag-open">&lt;</span>Sobre mí
+                        <span class="tag-slash"> /</span>
+                        <span class="tag-close">&gt;</span>
+                    </span>
+
+                    <span class="typewriter-cursor" aria-hidden="true"></span>
+                </h2>
+            </header>
+
+            <div class="about-content">
+                <p>
+                    Soy Erika, analista programadora con experiencia en
+                    desarrollo backend, integración de sistemas, automatización
+                    de procesos e inteligencia artificial aplicada. Me gusta
+                    aprender nuevas tecnologías y ponerlas en práctica a través
+                    de proyectos.
+                </p>
+
+                <p>
+                    Fuera de la programación, disfruto leer, andar en bicicleta
+                    y jugar videojuegos.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ========================================
+       01. About layout
+       ======================================== */
+
+    .about-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: var(--space-lg);
+        padding-block: var(--space-xl);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .about-details {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        min-width: 0;
+    }
+
+    .about-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    /* ========================================
+       02. Profile image
+       ======================================== */
+
+    .about-photo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile-image {
+        display: block;
+        width: 100%;
+        max-width: 160px;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+        box-shadow: 5px 5px 0 var(--color-purple-soft);
+    }
+
+    /* ========================================
+       03. HTML-style heading
+       ======================================== */
+
+    .about-header h2 {
+        color: var(--color-text);
+    }
+
+    .tag-open {
+        color: var(--color-pink);
+    }
+
+    .tag-slash {
+        color: var(--color-purple);
+    }
+
+    .tag-close {
+        color: var(--color-green);
+    }
+
+    /* ========================================
+       04. Content
+       ======================================== */
+
+    .about-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        max-width: 720px;
+    }
+
+    .about-content p {
+        color: var(--color-text-muted);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.9;
+    }
+
+    /* ========================================
+       05. Responsive layout
+       ======================================== */
+
+    @media (width < 768px) {
+        .about-header {
+            align-items: center;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .about-layout {
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: var(--space-xl);
+        }
+    }
+
+    /* ========================================
+       06. Typewriter animation
+       ======================================== */
+
+    .typewriter {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .typewriter-text {
+        display: inline-block;
+    }
+
+    .typewriter-cursor {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 2px;
+        height: 1em;
+        margin-left: 4px;
+        background: var(--color-primary);
+        opacity: 0;
+    }
+
+    .typewriter.is-typing .typewriter-cursor {
+        animation: cursor-blink 0.9s step-end infinite;
+    }
+
+    @keyframes cursor-blink {
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+    }
+
+    /* ========================================
+       07. Accessibility
+       ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+        .typewriter-cursor {
+            display: none;
+            animation: none;
+        }
+    }
+</style>
+
+<script>
+    const heading = document.querySelector<HTMLElement>("#about-title");
+
+    const text = heading?.querySelector<HTMLElement>(".typewriter-text");
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (heading && text && !reducedMotion && "IntersectionObserver" in window) {
+        const characters = [..."<Sobre mí />"];
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry.isIntersecting) return;
+
+                observer.disconnect();
+
+                heading.style.minWidth = `${heading.getBoundingClientRect().width}px`;
+
+                text.replaceChildren();
+
+                heading.classList.add("is-typing");
+
+                characters.forEach((character, index) => {
+                    window.setTimeout(() => {
+                        const span = document.createElement("span");
+
+                        span.textContent = character;
+
+                        if (character === "<") {
+                            span.style.color = "var(--color-pink)";
+                        } else if (character === "/") {
+                            span.style.color = "var(--color-purple)";
+                        } else if (character === ">") {
+                            span.style.color = "var(--color-green)";
+                        }
+
+                        text.appendChild(span);
+
+                        if (index === characters.length - 1) {
+                            window.setTimeout(() => {
+                                heading.classList.remove("is-typing");
+                                heading.style.removeProperty("min-width");
+                            }, 1800);
+                        }
+                    }, index * 140);
+                });
+            },
+            { threshold: 0.5 },
+        );
+
+        observer.observe(heading);
+    }
+</script>

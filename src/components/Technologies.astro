@@ -1,0 +1,447 @@
+---
+import {
+    technologyStages,
+    infrastructure,
+    developmentTools,
+    aiAssistants,
+} from "../data/technologies";
+---
+
+<section
+    class="technologies container section"
+    id="tecnologias"
+    aria-labelledby="technologies-title"
+>
+    <header class="section-header">
+        <p class="section-eyebrow">Herramientas y tecnologías</p>
+
+        <h2 id="technologies-title">
+            Stack tecnológico<span>.</span>
+        </h2>
+    </header>
+
+    <div class="technology-pipeline">
+        <!-- 01. Infrastructure layer -->
+
+        <div class="technology-layer infrastructure-layer">
+            <h3>{infrastructure.title}</h3>
+
+            <ul class="layer-technologies">
+                {infrastructure.technologies.map((technology) => (
+                    <li>{technology}</li>
+                ))}
+            </ul>
+        </div>
+
+        <!-- 02. Technology pipeline -->
+
+        <div class="pipeline-flow">
+            <div class="pipeline-track" aria-hidden="true">
+                <span class="pipeline-pulse"></span>
+                <span class="pipeline-pulse"></span>
+                <span class="pipeline-pulse"></span>
+            </div>
+
+            <ol class="pipeline-stages">
+                {technologyStages.map((stage, index) => (
+                    <li class="pipeline-stage" data-color={stage.color}>
+                        <div class="stage-node">
+                            <span class="stage-number" aria-hidden="true">
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+
+                            <h3>{stage.title}</h3>
+                        </div>
+
+                        <ul class="stage-technologies">
+                            {stage.technologies.map((technology) => (
+                                <li>{technology}</li>
+                            ))}
+                        </ul>
+                    </li>
+                ))}
+            </ol>
+        </div>
+
+        <!-- 03. Development and quality layer -->
+
+        <div class="technology-layer quality-layer">
+            <h3>{developmentTools.title}</h3>
+
+            <ul class="layer-technologies">
+                {developmentTools.technologies.map((technology) => (
+                    <li>{technology}</li>
+                ))}
+            </ul>
+        </div>
+
+        <!-- 04. AI-assisted development layer -->
+
+        <div class="technology-layer assistants-layer">
+            <h3>{aiAssistants.title}</h3>
+
+            <ul class="layer-technologies">
+                {aiAssistants.technologies.map((technology) => (
+                    <li>{technology}</li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ========================================
+       01. Section header
+       ======================================== */
+
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-xl);
+    }
+
+    .section-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .section-header h2 span {
+        color: var(--color-secondary);
+    }
+
+    /* ========================================
+       02. Pipeline container
+       ======================================== */
+
+    .technology-pipeline {
+        --node-size: 104px;
+
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+        padding: clamp(1rem, 4vw, 3rem);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+    }
+
+    /* ========================================
+       03. Transversal layers
+       ======================================== */
+
+    .technology-layer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: var(--space-md);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        text-align: center;
+    }
+
+    .technology-layer h3 {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .infrastructure-layer {
+        background: var(--color-purple-soft);
+    }
+
+    .quality-layer {
+        background: var(--color-surface);
+        border-style: dashed;
+    }
+
+    .assistants-layer {
+        background: var(--color-pink-soft);
+    }
+
+    .layer-technologies {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-xs);
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .layer-technologies li {
+        padding: 0.4rem 0.8rem;
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        color: var(--color-text-muted);
+        font-size: 0.8rem;
+        transition: background-color 0.2s;
+    }
+
+    .layer-technologies li:hover {
+        background: var(--color-green-soft);
+    }
+
+    /* ========================================
+       04. Pipeline stages
+       ======================================== */
+
+    .pipeline-flow {
+        position: relative;
+        padding-block: var(--space-md);
+    }
+
+    .pipeline-stages {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .pipeline-stage {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        min-width: 0;
+    }
+
+    .stage-node {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: var(--node-size);
+        height: var(--node-size);
+        gap: 4px;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        transition:
+            transform 0.3s,
+            box-shadow 0.3s;
+    }
+
+    .stage-number {
+        font-family: var(--font-mono);
+        color: var(--color-secondary);
+        font-size: 0.75rem;
+    }
+
+    .stage-node h3 {
+        font-family: var(--font-heading);
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    /* ========================================
+       05. Stage colors
+       ======================================== */
+
+    .pipeline-stage[data-color="orange"] .stage-node {
+        background: var(--color-orange-soft);
+    }
+
+    .pipeline-stage[data-color="purple"] .stage-node {
+        background: var(--color-purple-soft);
+    }
+
+    .pipeline-stage[data-color="green"] .stage-node {
+        background: var(--color-green-soft);
+    }
+
+    .pipeline-stage[data-color="pink"] .stage-node {
+        background: var(--color-pink-soft);
+    }
+
+    /* ========================================
+       06. Technology lists
+       ======================================== */
+
+    .stage-technologies {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        color: var(--color-text-muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* ========================================
+       07. Pipeline connections
+       ======================================== */
+
+    .pipeline-track {
+        position: absolute;
+        top: calc(var(--space-md) + var(--node-size) / 2);
+        bottom: calc(var(--space-md) + var(--node-size) / 2);
+        left: calc(var(--node-size) / 2);
+        width: 2px;
+        background: var(--color-border);
+    }
+
+    .pipeline-pulse {
+        position: absolute;
+        top: 0;
+        left: -3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        box-shadow: 0 0 10px var(--color-purple);
+        animation: pulse-vertical 10s linear infinite;
+    }
+
+    .pipeline-pulse:nth-child(2) {
+        animation-delay: -3.33s;
+    }
+
+    .pipeline-pulse:nth-child(3) {
+        animation-delay: -6.66s;
+    }
+
+    @keyframes pulse-vertical {
+        0% {
+            top: 0;
+            opacity: 0;
+        }
+
+        10%,
+        90% {
+            opacity: 1;
+        }
+
+        100% {
+            top: 100%;
+            opacity: 0;
+        }
+    }
+
+    @keyframes pulse-horizontal {
+        0% {
+            left: 0;
+            opacity: 0;
+        }
+
+        10%,
+        90% {
+            opacity: 1;
+        }
+
+        100% {
+            left: 100%;
+            opacity: 0;
+        }
+    }
+
+    /* ========================================
+       08. Mobile layout
+       ======================================== */
+
+    @media (width < 900px) {
+        .pipeline-stage {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: var(--space-sm);
+        }
+
+        .stage-technologies {
+            align-items: center;
+            padding: var(--space-sm);
+            background: var(--color-surface);
+            position: relative;
+        }
+
+        .pipeline-track {
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: calc(var(--space-md) + var(--node-size));
+        }
+    }
+
+    /* ========================================
+       09. Desktop layout
+       ======================================== */
+
+    @media (min-width: 900px) {
+        .technology-pipeline {
+            --node-size: 112px;
+        }
+
+        .pipeline-stages {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0;
+        }
+
+        .pipeline-stage {
+            flex-direction: column;
+            text-align: center;
+            gap: var(--space-md);
+            padding-inline: var(--space-xs);
+        }
+
+        .pipeline-track {
+            top: calc(var(--space-md) + var(--node-size) / 2);
+            bottom: auto;
+            left: 10%;
+            right: 10%;
+            width: auto;
+            height: 2px;
+        }
+
+        .pipeline-pulse {
+            top: -3px;
+            animation-name: pulse-horizontal;
+        }
+    }
+
+    /* ========================================
+       10. Hover effects
+       ======================================== */
+
+    @media (hover: hover) {
+        .pipeline-stage:hover .stage-node {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(107, 84, 126, 0.2);
+        }
+
+        .pipeline-stage:hover .stage-technologies {
+            color: var(--color-primary);
+        }
+    }
+
+    /* ========================================
+       11. Reduced motion
+       ======================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+        .pipeline-pulse {
+            display: none;
+            animation: none;
+        }
+
+        .stage-node,
+        .layer-technologies li {
+            transition: none;
+        }
+
+        .pipeline-stage:hover .stage-node {
+            transform: none;
+        }
+    }
+</style>
